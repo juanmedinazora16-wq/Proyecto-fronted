@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiempo con Propósito</title>
+  <meta name="description" content="Presupuesta, prioriza y audita tus 1.440 minutos diarios.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+  </svg>
+
+  <!-- Pantalla de acceso (Login y Registro) -->
+  <main id="auth-screen" class="pantalla-login" aria-labelledby="auth-title" hidden>
+    <section class="tarjeta-login">
+      <div class="logo-login">
+        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-clock"/></svg>
+        <span>Tiempo con Propósito</span>
+      </div>
+      <h1 id="auth-title">Tu espacio personal</h1>
+      <p class="lead">Entra para guardar tus prioridades y tu agenda.</p>
+
+      <!-- Pestañas para cambiar entre entrar o crear cuenta -->
+      <div class="pestanas-login" role="tablist" aria-label="Acceso">
+        <button type="button" role="tab" data-auth-tab="login" aria-selected="true">Iniciar sesión</button>
+        <button type="button" role="tab" data-auth-tab="register" aria-selected="false">Crear cuenta</button>
+      </div>
+
+      <!-- Formulario de Iniciar Sesión -->
+      <form id="form-login" class="form" novalidate>
+        <div class="campo">
+          <label for="l-email">Correo electrónico</label>
+          <input id="l-email" type="email" autocomplete="email" inputmode="email" aria-describedby="err-l-email">
+          <p class="error-campo" id="err-l-email"></p>
+        </div>
+
+        <div class="campo">
+          <label for="l-pass">Contraseña</label>
+          <div class="caja-clave">
+            <input id="l-pass" type="password" autocomplete="current-password" aria-describedby="err-l-pass">
+            <button type="button" class="boton-mostrar" data-toggle-pass="l-pass" aria-pressed="false">Mostrar</button>
+          </div>
+          <p class="error-campo" id="err-l-pass"></p>
+        </div>
+
+        <label class="casilla-recordar">
+          <input type="checkbox" id="l-remember" checked> Mantener mi sesión iniciada
+        </label>
+
+        <div class="alerta-error" role="alert" hidden></div>
+        <button type="submit" class="boton boton-principal boton-ancho">Entrar</button>
+        <p class="cambio-modo">¿No tienes cuenta? <button type="button" class="boton-enlace" data-switch="register">Créala aquí</button></p>
+      </form>
+
+      <!-- Formulario de Crear Cuenta -->
+      <form id="form-register" class="form" novalidate hidden>
+        <div class="campo">
+          <label for="r-name">Nombre</label>
+          <input id="r-name" type="text" maxlength="40" autocomplete="name" aria-describedby="err-r-name">
+          <p class="error-campo" id="err-r-name"></p>
+        </div>
+
+        <div class="campo">
+          <label for="r-email">Correo electrónico</label>
+          <input id="r-email" type="email" autocomplete="email" inputmode="email" aria-describedby="err-r-email">
+          <p class="error-campo" id="err-r-email"></p>
+        </div>
+
+        <div class="campo">
+          <label for="r-pass">Contraseña</label>
+          <div class="caja-clave">
+            <input id="r-pass" type="password" autocomplete="new-password" aria-describedby="err-r-pass">
+            <button type="button" class="boton-mostrar" data-toggle-pass="r-pass" aria-pressed="false">Mostrar</button>
+          </div>
+          <p class="ayuda-texto">Mínimo 8 caracteres, con letras y números.</p>
+          <p class="error-campo" id="err-r-pass"></p>
+        </div>
+
+        <div class="campo">
+          <label for="r-pass2">Repite la contraseña</label>
+          <input id="r-pass2" type="password" autocomplete="new-password" aria-describedby="err-r-pass2">
+          <p class="error-campo" id="err-r-pass2"></p>
+        </div>
+
+        <label class="casilla-recordar">
+          <input type="checkbox" id="r-remember" checked> Mantener mi sesión iniciada
+        </label>
+
+        <div class="alerta-error" role="alert" hidden></div>
+        <button type="submit" class="boton boton-principal boton-ancho">Crear cuenta</button>
+        <p class="cambio-modo">¿Ya tienes cuenta? <button type="button" class="boton-enlace" data-switch="login">Inicia sesión</button></p>
+      </form>
+    </section>
+  </main>
+
+  <div class="app">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="brand">
+        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-clock"/></svg>
+        <span>Tiempo con Propósito</span>
+      </div>
+      <p class="side-label">Tu espacio consciente</p>
+      <nav id="nav-side" aria-label="Módulos"></nav>
+      <div class="side-foot">
+        <strong>1.440 oportunidades</strong>
+        <p>Tu tiempo es limitado. Tu intención le da sentido.</p>
+      </div>
+    </aside>
+
+    <div class="shell">
+      <header class="topbar">
+        <span class="top-brand">Tiempo con Propósito</span>
+        <span class="top-title">Tu espacio personal</span>
+        <span class="top-chip">1.440 min / día</span>
+        <time class="top-date" id="today-label"></time>
+        <div class="top-user">
+          <span class="top-name" data-user-name></span>
+          <button type="button" class="btn btn-ghost btn-sm" data-logout>Cerrar sesión</button>
+        </div>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-drawer" aria-label="Abrir menú">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </header>
+      <nav id="nav-drawer" class="drawer" aria-label="Menú de módulos" hidden></nav>
+
+      <main id="main" tabindex="-1">
+
+        <!-- Módulo 1 -->
+        <section class="view" id="view-perfil" aria-labelledby="t-perfil" hidden>
+          <p class="eyebrow">Tu tiempo, con intención / 01</p>
+          <h1 id="t-perfil">Perfil y presupuesto</h1>
+          <p class="lead">Cada minuto cuenta. Decide a qué quieres dedicarlo.</p>
+
+          <div class="grid-profile">
+            <article class="card balance" id="balance-card" aria-live="polite">
+              <p class="eyebrow-sm">Tu saldo disponible</p>
+              <p class="big"><span id="bal-available">0</span><small>min / día</small></p>
+              <p class="hours-line" id="bal-hours"></p>
+              <div class="stack-bar" aria-hidden="true">
+                <i id="seg-sleep" class="seg-sleep"></i><i id="seg-fixed" class="seg-fixed"></i><i id="seg-free" class="seg-free"></i>
+              </div>
+              <dl class="rows">
+                <div><dt>Presupuesto diario</dt><dd>1.440 min</dd></div>
+                <div><dt id="row-sleep-label">Sueño</dt><dd id="row-sleep"></dd></div>
+                <div><dt>Compromisos (min)</dt><dd id="row-fixed"></dd></div>
+                <div class="row-free"><dt>Disponible (min)</dt><dd id="row-free"></dd></div>
+              </dl>
+              <div class="note" id="bal-note">
+                <strong>Deja espacio para lo inesperado</strong>
+                <p>No necesitas ocupar cada minuto. Un poco de margen también es bienestar.</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <h2>Primero, tu descanso</h2>
+              <p class="muted">Dormir también es tiempo bien invertido.</p>
+              <div class="field">
+                <label for="sleep-hours">Horas de sueño por noche</label>
+                <div class="inline">
+                  <input id="sleep-hours" type="number" min="0" max="24" step="0.5" inputmode="decimal" aria-describedby="err-sleep">
+                  <output id="sleep-out" for="sleep-hours"></output>
+                </div>
+                <p class="field-error" id="err-sleep"></p>
+              </div>
+            </article>
+
+            <article class="card">
+              <h2>Compromisos fijos</h2>
+              <p class="muted">Reserva lo que forma parte de tu día a día.</p>
+              <div id="commitments" class="commitments"></div>
+              <p class="field-error" id="err-commit"></p>
+              <button type="button" class="btn btn-ghost btn-block" id="btn-add-commit">+ Agregar compromiso</button>
+              <button type="button" class="btn btn-primary btn-block" id="btn-save-profile">Guardar cambios</button>
+            </article>
+          </div>
+          <p class="foot-action"><button type="button" class="link-btn" id="btn-reset">Restablecer datos de ejemplo</button></p>
+        </section>
+
+        <!-- Módulo 2 -->
+        <section class="view" id="view-prioridades" aria-labelledby="t-prio" hidden>
+          <p class="eyebrow">Tu tiempo, con intención / 02</p>
+          <h1 id="t-prio">Prioridades semanales</h1>
+          <p class="lead">Menos prioridades, más intención. Elige entre 2 y 4.</p>
+          <div class="title-row">
+            <p class="range" data-range></p>
+            <button type="button" class="btn btn-primary" id="btn-add-priority">+ Agregar</button>
+          </div>
+
+          <form id="priority-form" class="card form" novalidate hidden>
+            <h2>Nueva prioridad</h2>
+            <div class="field">
+              <label for="p-name">Nombre <span aria-hidden="true">*</span></label>
+              <input id="p-name" type="text" maxlength="50" required autocomplete="off" aria-describedby="err-p-name">
+              <p class="field-error" id="err-p-name"></p>
+            </div>
+            <div class="field">
+              <label for="p-desc">Descripción</label>
+              <input id="p-desc" type="text" maxlength="90" autocomplete="off">
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label for="p-category">Categoría <span aria-hidden="true">*</span></label>
+                <select id="p-category" required aria-describedby="err-p-category"></select>
+                <p class="field-error" id="err-p-category"></p>
+              </div>
+              <div class="field">
+                <label for="p-minutes">Minutos por semana <span aria-hidden="true">*</span></label>
+                <input id="p-minutes" type="number" min="10" step="10" inputmode="numeric" required aria-describedby="err-p-minutes">
+                <p class="field-error" id="err-p-minutes"></p>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Guardar prioridad</button>
+              <button type="button" class="btn btn-ghost" id="btn-cancel-priority">Cancelar</button>
+            </div>
+          </form>
+
+          <div class="alert" id="priority-msg" role="status" hidden></div>
+
+          <div class="split split-aside">
+            <div>
+              <div class="list-head"><h2>Tu foco esta semana</h2><span class="counter" id="priority-count"></span></div>
+              <ol class="prio-list" id="priority-list"></ol>
+            </div>
+            <aside class="card tips">
+              <h2>Haz espacio para lo esencial</h2>
+              <p class="muted">Tus prioridades son una brújula, no otra lista de tareas.</p>
+              <h3>Elige entre 2 y 4</h3>
+              <p class="muted">Lo suficientemente pocas para recordarlas.</p>
+              <h3>Sé concreto</h3>
+              <p class="muted">Piensa en acciones a las que puedas dar tiempo.</p>
+              <h3>Revísalas cada semana</h3>
+              <p class="muted">Tus necesidades cambian. Tu plan también.</p>
+              <a class="btn btn-primary btn-block" href="#agenda">Llevar a mi agenda →</a>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Módulo 3 -->
+        <section class="view" id="view-agenda" aria-labelledby="t-agenda" hidden>
+          <p class="eyebrow">Tu tiempo, con intención / 03</p>
+          <h1 id="t-agenda">Registro y planificador</h1>
+          <p class="lead">Dale un lugar en tu día a lo que de verdad importa.</p>
+
+          <div class="split split-even">
+            <form id="activity-form" class="card form" novalidate>
+              <h2>Nueva actividad</h2>
+              <p class="muted">Transforma una intención en un momento concreto.</p>
+              <div class="field">
+                <label for="a-name">Nombre <span aria-hidden="true">*</span></label>
+                <input id="a-name" type="text" maxlength="60" required autocomplete="off" aria-describedby="err-name">
+                <p class="field-error" id="err-name"></p>
+              </div>
+              <div class="field">
+                <label for="a-date">Fecha <span aria-hidden="true">*</span></label>
+                <input id="a-date" type="date" required aria-describedby="err-date">
+                <p class="field-error" id="err-date"></p>
+              </div>
+              <div class="two-col">
+                <div class="field">
+                  <label for="a-start">Hora inicial <span aria-hidden="true">*</span></label>
+                  <input id="a-start" type="time" required aria-describedby="err-start">
+                  <p class="field-error" id="err-start"></p>
+                </div>
+                <div class="field">
+                  <label for="a-end">Hora final <span aria-hidden="true">*</span></label>
+                  <input id="a-end" type="time" required aria-describedby="err-end">
+                  <p class="field-error" id="err-end"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="a-category">Categoría <span aria-hidden="true">*</span></label>
+                <select id="a-category" required aria-describedby="err-category"></select>
+                <p class="field-error" id="err-category"></p>
+              </div>
+              <div class="field">
+                <label for="a-priority">Prioridad asociada</label>
+                <select id="a-priority"></select>
+              </div>
+              <div class="alert" id="planner-alert" role="alert" hidden></div>
+              <button type="submit" class="btn btn-primary btn-block">Guardar actividad</button>
+
+              <p class="eyebrow-sm demo-label">Estados de validación</p>
+              <div class="demo-row">
+                <button type="button" class="btn btn-ghost btn-sm" data-demo="vacio">Campo vacío</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-demo="hora">Hora inválida</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-demo="cruce">Cruce</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm btn-block" data-demo="valido">Restablecer ejemplo válido</button>
+            </form>
+
+            <article class="card agenda">
+              <div class="agenda-head">
+                <h2 id="agenda-title"></h2>
+                <span class="tag-today" id="agenda-today" hidden>Hoy</span>
+              </div>
+              <p class="muted">Tu día, a tu ritmo.</p>
+              <ol class="timeline" id="agenda-list"></ol>
+              <p class="pause" id="agenda-pause">También hay lugar para una pausa.</p>
+            </article>
+          </div>
+
+          <article class="card week-card">
+            <div class="list-head">
+              <h2>Actividades de la semana</h2>
+              <span class="counter" id="week-count"></span>
+            </div>
+            <div class="two-col filters">
+              <div class="field">
+                <label for="f-cat">Categoría</label>
+                <select id="f-cat"></select>
+              </div>
+              <div class="field">
+                <label for="f-prio">Prioridad</label>
+                <select id="f-prio"></select>
+              </div>
+            </div>
+            <ul class="week-list" id="week-list"></ul>
+          </article>
+        </section>
+
+        <!-- Módulo 4 -->
+        <section class="view" id="view-auditoria" aria-labelledby="t-aud" hidden>
+          <p class="eyebrow">Tu tiempo, con intención / 04</p>
+          <h1 id="t-aud">Auditoría semanal</h1>
+          <p class="lead">Observa tus hábitos sin juzgar. Ajusta con intención.</p>
+          <p class="range" data-range></p>
+
+          <div class="split split-even">
+            <article class="card">
+              <h2>¿A dónde fue tu tiempo?</h2>
+              <p class="big big-sm"><span id="aud-total">0</span> min</p>
+              <p class="muted">registrados esta semana · sin sueño ni fijos</p>
+              <div id="aud-bars" class="cat-bars"></div>
+              <div class="callout" id="aud-callout" hidden>
+                <strong id="aud-pct"></strong>
+                <p id="aud-pct-text"></p>
+              </div>
+              <a class="link-btn" href="#revision">Ver mi revisión semanal →</a>
+            </article>
+
+            <article class="card">
+              <h2>Conserva lo que te hace bien</h2>
+              <p class="muted">Elige una decisión para cada actividad.</p>
+              <ul class="decisions" id="decision-list"></ul>
+              <p class="summary" id="decision-summary" role="status"></p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Módulo 5 -->
+        <section class="view" id="view-revision" aria-labelledby="t-rev" hidden>
+          <p class="eyebrow">Tu tiempo, con intención / 05</p>
+          <h1 id="t-rev">Revisión semanal</h1>
+          <p class="lead">No se trata de hacerlo todo, sino de hacer espacio.</p>
+          <p class="range" data-range></p>
+
+          <div class="stats">
+            <article class="card stat"><p class="stat-label">Planeados</p><p class="stat-num" id="rev-planned"></p><p class="stat-sub" id="rev-planned-sub"></p></article>
+            <article class="card stat"><p class="stat-label">Ejecutados</p><p class="stat-num accent" id="rev-done"></p><p class="stat-sub" id="rev-done-sub"></p></article>
+            <article class="card stat"><p class="stat-label">Cumplimiento</p><p class="stat-num accent" id="rev-pct"></p><p class="stat-sub">Del tiempo planeado</p></article>
+          </div>
+
+          <div class="split split-aside">
+            <article class="card">
+              <h2>Tu intención, en perspectiva</h2>
+              <p class="muted" id="rev-scale"></p>
+              <p class="legend"><span><i class="sw sw-plan"></i>Planeados</span><span><i class="sw sw-done"></i>Ejecutados</span></p>
+              <div id="rev-bars"></div>
+            </article>
+
+            <aside class="card">
+              <h2>Avanzar también es aprender</h2>
+              <p class="muted" id="rev-msg"></p>
+              <div class="callout" id="rev-tip"></div>
+              <div class="field">
+                <label for="rev-reflection">¿Qué quieres hacer diferente?</label>
+                <textarea id="rev-reflection" rows="3" maxlength="240"></textarea>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" id="btn-close-week">Cerrar semana</button>
+              <a class="link-btn" href="#prioridades">Planear mi próxima semana →</a>
+            </aside>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottomnav" id="nav-bottom" aria-label="Navegación móvil"></nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="utils.js"></script>
+  <script src="auth.js"></script>
+  <script src="rules.js"></script>
+  <script src="store.js"></script>
+  <script src="budget.js"></script>
+  <script src="priorities.js"></script>
+  <script src="planner.js"></script>
+  <script src="audit.js"></script>
+  <script src="review.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
